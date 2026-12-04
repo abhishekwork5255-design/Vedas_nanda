@@ -1,18 +1,27 @@
 /**
- * Central Brand, Contact & Location Details for Vedas Ananda
+ * Central Brand, Corporate Registration & Contact Details for Vedas Ananda
+ * Sourced from the Official Vedas Ananda Corporate Profile
  */
 export const BRAND = {
   name: 'Vedas Ananda',
   tagline: 'Pure Ayurveda, Timeless Wellness',
-  sealTagline: "Nature's Wisdom & Healing",
+  subtitleTagline: 'Pure Ayurvedic & Herbal Formulations',
+  sealTagline: 'Rooted in Ancient Botanical Wisdom, Crafted for Modern Holistic Wellness',
+  founder: 'Narenddr Rana',
+  establishedDate: '5 December 2025',
+  registrationNumber: 'UP-29-0208454',
+  teamStrength: '10 Dedicated Employees',
+  manufacturingPartner: 'M-Global Nutraceuticals',
+  manufacturingLicense: '10019051002901',
   phoneDisplay: '+91 9540042665',
   phoneHref: 'tel:+919540042665',
   whatsappNumber: '919540042665',
   emails: ['vedasananda@gmail.com', 'vedasnanda95@gmail.com'],
-  address: 'Vedas Ananda Wellness Center, Main Market, Gwalior, Madhya Pradesh, India',
+  address:
+    'Vijay Nagar Sector-11, A-Block, Nagar Nigam Zone-6, Ghaziabad, Uttar Pradesh - 201009',
   hours: 'Mon – Sat: 9:30 AM – 7:30 PM IST',
   mapEmbedUrl:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114584.7495765392!2d78.1008114!3d26.2182871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3976c5d1792291fb%3A0xff4fb56d65bc3adf!2sGwalior%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin',
+    'https://maps.google.com/maps?q=Vijay+Nagar+Sector+11,+Ghaziabad,+Uttar+Pradesh+201009&t=&z=14&ie=UTF8&iwloc=&output=embed',
   logo: '/images/logo.jpg',
   heroBanner: '/images/v-detox-agni.jpg',
   heroFallback:

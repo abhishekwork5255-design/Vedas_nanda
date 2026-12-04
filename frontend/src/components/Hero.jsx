@@ -3,10 +3,10 @@ import { BRAND, getWhatsAppUrl } from '../data/brand';
 import ImageWithFallback from './ImageWithFallback';
 
 const TRUST_BADGES = [
-  { icon: Leaf, label: '100% Natural Herbs' },
-  { icon: ShieldCheck, label: 'FSSAI & GMP Quality' },
-  { icon: Sparkles, label: 'Chemical-Free' },
-  { icon: HeartHandshake, label: 'Cruelty-Free' },
+  { icon: Leaf, label: '100% Plant-Based' },
+  { icon: ShieldCheck, label: 'GMP & FSSAI Lic.' },
+  { icon: Sparkles, label: 'Reg. UP-29-0208454' },
+  { icon: HeartHandshake, label: 'Pure Ayurvedic' },
 ];
 
 export default function Hero() {
@@ -31,10 +31,10 @@ export default function Hero() {
           <div className="lg:col-span-6 space-y-7">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest/10 border border-forest/15 text-forest text-xs sm:text-sm font-semibold tracking-wide">
               <span className="w-2 h-2 rounded-full bg-turmeric-dark" />
-              <span>{BRAND.tagline} &bull; {BRAND.sealTagline}</span>
+              <span>{BRAND.subtitleTagline}</span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-forest leading-[1.15] tracking-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-forest leading-[1.15] tracking-tight">
               Rediscover Holistic Healing with{' '}
               <span className="text-turmeric-dark italic font-semibold">
                 Authentic Ayurveda
@@ -42,10 +42,10 @@ export default function Hero() {
             </h1>
 
             <p className="text-base sm:text-lg text-charcoal-muted leading-relaxed max-w-xl">
-              Rooted in classical Vedic wisdom and crafted with pure Indian herbs,{' '}
-              <strong className="text-forest font-semibold">Vedas Ananda</strong> brings
-              potent remedies—from <em>Ojes Supreme</em> and <em>Aanand Ved Shakti Oil</em> to{' '}
-              <em>V-Detox Agni</em>—for strength, immunity, and timeless vitality.
+              <em>{BRAND.sealTagline}.</em>{' '}
+              <strong className="text-forest font-semibold">Vedas Ananda</strong> delivers
+              targeted plant-based formulations across diabetic care, gut &amp; liver detox,
+              men&apos;s vitality, women&apos;s hormonal balance, thyroid wellness, and natural skin care.
             </p>
 
             {/* Primary & Secondary CTAs */}
@@ -103,18 +103,18 @@ export default function Hero() {
                 />
               </div>
 
-              {/* Stacked Flagship Duo: Ojes Supreme + Aanand Ved Shakti Oil */}
+              {/* Stacked Flagship Duo: Ojas Supreme + Aanand Ved Shakti Oil */}
               <div className="col-span-5 flex flex-col gap-4">
                 <div className="flex-1 relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-[#F4EFE6]">
                   <ImageWithFallback
                     src="/images/ojes-supreme.jpg"
                     fallbackSrc={BRAND.heroFallback}
-                    alt="Ojes Supreme Capsules for Men's Vitality and Strength"
+                    alt="Ojas Supreme Capsules for Men's Vitality and Strength"
                     className="w-full h-full object-cover"
-                    fallbackLabel="Ojes Supreme"
+                    fallbackLabel="Ojas Supreme"
                   />
                   <span className="absolute bottom-2.5 left-2.5 right-2.5 text-center px-2.5 py-1 rounded-full bg-forest/90 text-sandalwood text-[11px] font-semibold backdrop-blur-sm">
-                    Ojes Supreme
+                    Ojas Supreme
                   </span>
                 </div>
 
@@ -138,14 +138,14 @@ export default function Hero() {
               <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-turmeric bg-white shrink-0">
                 <img
                   src={BRAND.logo}
-                  alt="Vedas Ananda Official Seal"
-                  className="w-full h-full object-cover scale-[1.35]"
+                  alt="Vedas Ananda Official Logo"
+                  className="w-full h-full object-cover scale-[1.06]"
                 />
               </div>
               <div className="pr-2">
                 <p className="font-serif text-sm font-bold text-forest">{BRAND.name}</p>
                 <p className="text-[11px] text-turmeric-dark font-semibold">
-                  {BRAND.sealTagline}
+                  {BRAND.tagline}
                 </p>
               </div>
             </div>

@@ -45,7 +45,7 @@ export default function Navbar({ onEnquireClick }) {
                   src={BRAND.logo}
                   alt={`${BRAND.name} Logo`}
                   onError={() => setLogoError(true)}
-                  className="w-full h-full object-cover scale-[1.35]"
+                  className="w-full h-full object-cover scale-[1.06]"
                 />
               </div>
             ) : (

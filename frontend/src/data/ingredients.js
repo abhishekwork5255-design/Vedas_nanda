@@ -1,53 +1,53 @@
 /**
- * Key Ayurvedic Herbs showcased in the Benefits / Ingredients section
+ * Key Ayurvedic Herbs featured across Vedas Ananda's 6 Therapeutic Divisions
  */
 export const KEY_INGREDIENTS = [
   {
     name: 'Ashwagandha',
     sanskrit: 'अश्वगंधा • Withania somnifera',
-    benefit: 'Adaptogenic Strength & Calm',
+    benefit: 'Vitality, Stamina & Hormonal Calm',
     description:
-      'Revered Rasayana root from Nagaur that balances stress hormones, improves sleep depth, and builds physical stamina.',
-    origin: 'Nagaur, Rajasthan',
+      'Core Rasayana in Ojas Supreme & Ova Care (300 mg per serving) to build physical strength, balance stress, and reduce fatigue.',
+    origin: 'Nagaur & Central India',
   },
   {
-    name: 'Shatavari',
-    sanskrit: 'शतावरी • Asparagus racemosus',
-    benefit: 'Cellular Rejuvenation & Balance',
+    name: 'Moringa & Curry Leaf',
+    sanskrit: 'सहजन एवं कडी पत्ता • Moringa oleifera',
+    benefit: 'Deep Gut Detox & Metabolic Agni',
     description:
-      'Cooling botanical that nourishes tissues, supports hormonal harmony, and strengthens natural vitality.',
-    origin: 'Central India Forests',
+      'Antioxidant powerhouse in V-Detox Agni and Thyrox Powder that supports liver cleansing, digestion, and weight balance.',
+    origin: 'Organic Farms, UP & MP',
   },
   {
-    name: 'Tulsi',
-    sanskrit: 'तुलसी • Ocimum sanctum',
-    benefit: 'Respiratory & Immune Shield',
+    name: 'Shilajit & Safed Musli',
+    sanskrit: 'शिलाजीत एवं सफेद मूसली • Mineral Rasayana',
+    benefit: 'Strength, Hemoglobin & Endurance',
     description:
-      'Sacred Rama & Krishna Tulsi leaves rich in eugenol to keep airways clear and bolster seasonal defenses.',
-    origin: 'Organic Farms, MP',
+      'Purified Himalayan Shilajit paired with Safed Musli, Vidarikand, and Kaunch Beej to boost vigor, blood vitality, and recovery.',
+    origin: 'Himalayan Foothills',
   },
   {
-    name: 'Giloy',
-    sanskrit: 'गिलोय • Tinospora cordifolia',
-    benefit: 'Amrita for Immunity & Detox',
+    name: 'Guggul & Punarnava',
+    sanskrit: 'गुग्गुल एवं पुनर्नवा • Metabolic Balancers',
+    benefit: 'Thyroid Equilibrium & Tissue Cleanse',
     description:
-      'Neem-grown Guduchi stems prized in Ayurveda as "Amrita" for cleansing toxins and supporting resilient immunity.',
-    origin: 'Vindhya Foothills',
+      'Key botanicals in Thyrox Powder that regulate sluggish metabolism, reduce fluid retention, and support thyroid harmony.',
+    origin: 'Rajasthan & Vindhya Region',
   },
   {
-    name: 'Turmeric',
-    sanskrit: 'हरिद्रा • Curcuma longa',
-    benefit: 'Golden Anti-Inflammatory',
+    name: 'Gudmar & Trikatu',
+    sanskrit: 'गुड़मार एवं त्रिकटु • Glucose & Agni Support',
+    benefit: 'Blood Sugar & Digestive Fire',
     description:
-      'High-curcumin heirloom turmeric that protects joints, purifies blood, and imparts radiant warmth to skin.',
-    origin: 'Erode & Meghalaya',
+      'Classical "sugar destroyer" Gudmar combined with Pippali, Sonth, and Black Pepper in Sug Kawach and V-Detox Agni.',
+    origin: 'Southern & Central Forests',
   },
   {
-    name: 'Saffron',
-    sanskrit: 'कुंकुम • Crocus sativus',
-    benefit: 'Luminous Complexion & Mood',
+    name: 'Turmeric & Manjistha',
+    sanskrit: 'हरिद्रा एवं मंजिष्ठा • Golden Radiance',
+    benefit: 'Natural Skin Brightening & Clarity',
     description:
-      'Hand-harvested Grade-A1 Pampore Mongra stigmas that brighten skin tone and elevate daily wellness rituals.',
-    origin: 'Pampore, Kashmir',
+      '300 mg Turmeric with Licorice, Manjistha, Sandalwood, and Rose in Swarn Kanti Lep to purify skin and restore glow.',
+    origin: 'Erode & Kashmir',
   },
 ];

@@ -8,11 +8,20 @@ import ProductModal from './ProductModal';
 export default function ProductsSection({ onEnquireProduct }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeProduct, setActiveProduct] = useState(null);
+  const [selectedVariants, setSelectedVariants] = useState({});
 
   const filteredProducts = useMemo(() => {
     if (selectedCategory === 'All') return PRODUCTS;
     return PRODUCTS.filter((item) => item.category === selectedCategory);
   }, [selectedCategory]);
+
+  const getActiveVariant = (product) => {
+    const variants = product.variants?.length
+      ? product.variants
+      : [{ label: product.packSize, price: product.price }];
+    const idx = selectedVariants[product.id] ?? 0;
+    return variants[idx] || variants[0];
+  };
 
   return (
     <section id="products" className="py-20 bg-sandalwood">
@@ -21,14 +30,14 @@ export default function ProductsSection({ onEnquireProduct }) {
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-turmeric-dark">
             <Sparkles className="w-3.5 h-3.5" />
-            Curated Apothecary
+            Therapeutic Divisions &amp; Formulations
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-forest">
-            Featured Ayurvedic Formulations
+            Specialized Ayurvedic Products
           </h2>
           <p className="text-charcoal-muted text-sm sm:text-base">
-            Handcrafted in small batches with pure botanicals. Explore details or place a
-            direct order via WhatsApp.
+            Explore our complete range across Diabetic Care, Gut &amp; Liver Detox, Men&apos;s
+            Vitality, Women&apos;s Hormonal Care, Herbal Skin Care, and Thyroid Balance.
           </p>
         </div>
 
@@ -62,8 +71,14 @@ export default function ProductsSection({ onEnquireProduct }) {
         {/* Product Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProducts.map((product) => {
+            const variants = product.variants?.length
+              ? product.variants
+              : [{ label: product.packSize, price: product.price }];
+            const activeVariantIdx = selectedVariants[product.id] ?? 0;
+            const activeVariant = getActiveVariant(product);
+
             const whatsappUrl = getWhatsAppUrl(
-              `Hello Vedas Ananda, I would like to enquire about ordering ${product.name} (${product.packSize} - ₹${product.price}).`
+              `Hello Vedas Ananda, I would like to order ${product.name} (${activeVariant.label} - MRP ₹${activeVariant.price}).`
             );
 
             return (
@@ -86,14 +101,14 @@ export default function ProductsSection({ onEnquireProduct }) {
                     </span>
                   )}
                   <span className="absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-sandalwood/95 text-forest text-xs font-semibold shadow-sm">
-                    {product.packSize}
+                    {activeVariant.label}
                   </span>
                 </div>
 
                 {/* Card Content */}
                 <div className="flex-1 flex flex-col p-6">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-turmeric-dark">
-                    {product.category}
+                    {product.division || product.category}
                   </p>
                   <h3 className="font-serif text-xl font-bold text-forest mt-1">
                     {product.name}
@@ -106,8 +121,30 @@ export default function ProductsSection({ onEnquireProduct }) {
                     {product.shortDescription}
                   </p>
 
+                  {/* Pack Variant Switcher (when multiple SKUs exist like Capsules / Powder) */}
+                  {variants.length > 1 && (
+                    <div className="flex flex-wrap gap-1.5 mt-3">
+                      {variants.map((variant, idx) => (
+                        <button
+                          key={variant.label}
+                          type="button"
+                          onClick={() =>
+                            setSelectedVariants((prev) => ({ ...prev, [product.id]: idx }))
+                          }
+                          className={`text-[11px] font-semibold px-2.5 py-1 rounded-full transition-colors ${
+                            idx === activeVariantIdx
+                              ? 'bg-forest text-sandalwood'
+                              : 'bg-sandalwood text-forest border border-turmeric/35 hover:border-forest'
+                          }`}
+                        >
+                          {variant.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
                   {/* Key Herbs Chips */}
-                  <div className="flex flex-wrap gap-1.5 mt-4">
+                  <div className="flex flex-wrap gap-1.5 mt-3">
                     {product.keyHerbs.slice(0, 3).map((herb) => (
                       <span
                         key={herb}
@@ -122,18 +159,16 @@ export default function ProductsSection({ onEnquireProduct }) {
                   <div className="mt-auto pt-5">
                     <div className="flex items-baseline justify-between mb-4 pb-3 border-b border-turmeric/20">
                       <div className="flex items-baseline gap-2">
+                        <span className="text-xs font-semibold text-charcoal-muted">MRP</span>
                         <span className="text-2xl font-bold text-forest">
-                          ₹{product.price}
+                          ₹{activeVariant.price.toLocaleString('en-IN')}
                         </span>
-                        {product.mrp && (
-                          <span className="text-xs text-charcoal-muted line-through">
-                            ₹{product.mrp}
-                          </span>
-                        )}
                       </div>
                       <button
                         type="button"
-                        onClick={() => onEnquireProduct(product.name)}
+                        onClick={() =>
+                          onEnquireProduct(`${product.name} (${activeVariant.label})`)
+                        }
                         className="text-xs font-semibold text-turmeric-dark hover:text-forest underline underline-offset-4"
                       >
                         Enquire Form

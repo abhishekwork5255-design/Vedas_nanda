@@ -19,7 +19,7 @@ export default function Footer() {
                     src={BRAND.logo}
                     alt={`${BRAND.name} Logo`}
                     onError={() => setLogoError(true)}
-                    className="w-full h-full object-cover scale-[1.35]"
+                    className="w-full h-full object-cover scale-[1.06]"
                   />
                 </div>
               ) : (
@@ -167,10 +167,10 @@ export default function Footer() {
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sandalwood/65">
           <p>
-            &copy; {new Date().getFullYear()} <strong className="text-sandalwood">Vedas Ananda</strong>. All rights reserved.
+            &copy; {new Date().getFullYear()} <strong className="text-sandalwood">Vedas Ananda</strong>. All rights reserved. &bull; Reg. No.: {BRAND.registrationNumber}
           </p>
           <p>
-            Pure Ayurveda, Timeless Wellness &bull; Traditional formulations crafted with care.
+            Mfg. by {BRAND.manufacturingPartner} (Lic. No.: {BRAND.manufacturingLicense}) &bull; {BRAND.tagline}
           </p>
         </div>
       </div>

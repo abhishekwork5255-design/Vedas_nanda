@@ -15,11 +15,17 @@ import { PRODUCTS } from '../data/products';
 const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 export default function ContactSection({ selectedProduct, onNotify }) {
+  const productOptions = PRODUCTS.flatMap((p) =>
+    p.variants?.length
+      ? p.variants.map((v) => `${p.name} (${v.label})`)
+      : [p.name]
+  );
+
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
     email: '',
-    product: selectedProduct || PRODUCTS[0].name,
+    product: selectedProduct || productOptions[0],
     message: '',
   });
   const [errors, setErrors] = useState({});
@@ -104,7 +110,7 @@ export default function ContactSection({ selectedProduct, onNotify }) {
         fullName: '',
         phone: '',
         email: '',
-        product: PRODUCTS[0].name,
+        product: productOptions[0],
         message: '',
       });
       onNotify?.({
@@ -217,7 +223,7 @@ export default function ContactSection({ selectedProduct, onNotify }) {
                 <MapPin className="w-5 h-5 text-turmeric-dark shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-turmeric-dark">
-                    Visit Us
+                    Corporate Office
                   </p>
                   <p className="text-sm font-medium text-forest mt-0.5 leading-relaxed">
                     {BRAND.address}
@@ -226,7 +232,7 @@ export default function ContactSection({ selectedProduct, onNotify }) {
               </div>
               <div className="h-52 w-full bg-sandalwood-dark">
                 <iframe
-                  title="Vedas Ananda Wellness Center Gwalior Location"
+                  title="Vedas Ananda Corporate Office Ghaziabad Location"
                   src={BRAND.mapEmbedUrl}
                   className="w-full h-full border-0"
                   loading="lazy"
@@ -375,9 +381,9 @@ export default function ContactSection({ selectedProduct, onNotify }) {
                         : 'border-turmeric/35 focus:border-forest focus:ring-forest/15'
                     }`}
                   >
-                    {PRODUCTS.map((p) => (
-                      <option key={p.id} value={p.name}>
-                        {p.name}
+                    {productOptions.map((optionLabel) => (
+                      <option key={optionLabel} value={optionLabel}>
+                        {optionLabel}
                       </option>
                     ))}
                     <option value="General Ayurvedic Consultation">

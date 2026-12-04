@@ -1,30 +1,37 @@
-import { Sprout, ScrollText, HeartPulse, Award } from 'lucide-react';
+import { Sprout, ScrollText, HeartPulse, Award, Building2, UserCheck, Calendar, Shield } from 'lucide-react';
+import { BRAND } from '../data/brand';
 
 const PILLARS = [
   {
     icon: Sprout,
-    title: 'Pure Ingredients',
+    title: 'Pure Plant-Based Herbs',
     description:
-      'Ethically sourced wild Amla, Kashmir saffron, Nagori Ashwagandha, and cold-pressed oils free from synthetic fillers.',
+      'Authentic botanicals across 6 therapeutic divisions—from Gudmar and Moringa to Ashwagandha, Shilajit, Guggul, and Turmeric.',
   },
   {
     icon: ScrollText,
     title: 'Traditional Formulations',
     description:
-      'Prepared strictly according to classical Charaka Samhita and Ashtanga Hridaya recipes using slow decoction methods.',
+      'Rooted in classical Vedic texts to support metabolic wellness, gut detoxification, men’s vitality, and women’s hormonal care.',
   },
   {
     icon: HeartPulse,
-    title: 'Holistic Care',
+    title: 'Holistic Wellness Divisions',
     description:
-      'Balanced remedies designed to harmonize Vata, Pitta, and Kapha doshas—addressing root wellness rather than quick fixes.',
+      'Targeted remedies for Diabetic Care (Sug Kawach), Detox (V-Detox Agni), Vitality (Ojas Supreme), PCOD (Ova Care), Skin & Thyroid.',
   },
   {
     icon: Award,
-    title: 'Modern Quality Standards',
-    description:
-      'Crafted in GMP-certified facilities with batch-level testing for purity, potency, and heavy-metal safety.',
+    title: 'Certified Manufacturing',
+    description: `Formulated in partnership with ${BRAND.manufacturingPartner} (Mfg. Lic. No. ${BRAND.manufacturingLicense}) under strict GMP & FSSAI quality controls.`,
   },
+];
+
+const CORPORATE_PARTICULARS = [
+  { icon: UserCheck, label: 'Founder & Managing Director', value: BRAND.founder },
+  { icon: Calendar, label: 'Established On', value: BRAND.establishedDate },
+  { icon: Shield, label: 'Registration Number', value: BRAND.registrationNumber },
+  { icon: Building2, label: 'Team & Manufacturing', value: `${BRAND.teamStrength} • ${BRAND.manufacturingPartner}` },
 ];
 
 export default function AboutSection() {
@@ -32,39 +39,42 @@ export default function AboutSection() {
     <section id="about" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 items-start">
-          {/* Brand Story */}
+          {/* Brand Story & Corporate Profile */}
           <div className="lg:col-span-5 space-y-5">
             <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-turmeric-dark">
-              Our Heritage &amp; Philosophy
+              Corporate Profile &amp; Heritage
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-forest leading-tight">
-              Ancient Wisdom, Crafted for Modern Living
+              Ancient Botanical Wisdom, Crafted for Modern Wellness
             </h2>
             <p className="text-charcoal-muted leading-relaxed">
-              At <strong className="text-forest">Vedas Ananda</strong>, we believe true health
-              is a state of inner joy (<em>Ananda</em>) achieved when body, mind, and nature
-              move in harmony. Born in the heart of Madhya Pradesh, our formulations bridge
-              5,000-year-old Vedic apothecary science with contemporary hygiene and testing.
+              Founded on <strong className="text-forest">{BRAND.establishedDate}</strong> under
+              the leadership of Founder &amp; Managing Director{' '}
+              <strong className="text-forest">{BRAND.founder}</strong>,{' '}
+              <strong className="text-forest">{BRAND.name}</strong> is an Ayurvedic and herbal
+              healthcare organization dedicated to delivering authentic, plant-based formulations.
             </p>
             <p className="text-charcoal-muted leading-relaxed">
-              Every jar of Chyawanprash, drop of Kumkumadi Tailam, and spoonful of Triphala
-              is made in mindful batches—preserving the living prana of whole herbs without
-              artificial fragrances, parabens, or harsh chemicals.
+              Backed by a dedicated team of 10 professionals and headquartered in Ghaziabad,
+              Uttar Pradesh, our formulations address metabolic wellness, gut detoxification,
+              men&apos;s vitality, women&apos;s hormonal balance, thyroid health, and natural skin care.
             </p>
 
-            {/* Key stats strip */}
-            <div className="grid grid-cols-3 gap-4 pt-4 border-t border-turmeric/25">
-              <div>
-                <p className="font-serif text-2xl sm:text-3xl font-bold text-forest">40+</p>
-                <p className="text-xs text-charcoal-muted mt-0.5">Classical Herbs</p>
-              </div>
-              <div>
-                <p className="font-serif text-2xl sm:text-3xl font-bold text-forest">100%</p>
-                <p className="text-xs text-charcoal-muted mt-0.5">Chemical-Free</p>
-              </div>
-              <div>
-                <p className="font-serif text-2xl sm:text-3xl font-bold text-forest">GMP</p>
-                <p className="text-xs text-charcoal-muted mt-0.5">Certified Craft</p>
+            {/* Official Particulars Box */}
+            <div className="rounded-2xl bg-sandalwood border border-turmeric/30 p-5 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-forest border-b border-turmeric/25 pb-2">
+                Official Particulars
+              </p>
+              <div className="grid sm:grid-cols-2 gap-3.5">
+                {CORPORATE_PARTICULARS.map(({ icon: Icon, label, value }) => (
+                  <div key={label} className="flex items-start gap-2.5">
+                    <Icon className="w-4 h-4 text-turmeric-dark shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-[11px] text-charcoal-muted">{label}</p>
+                      <p className="text-xs font-bold text-forest leading-snug">{value}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

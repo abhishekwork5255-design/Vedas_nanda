@@ -4,32 +4,32 @@
 export const FAQS = [
   {
     id: 'faq-1',
-    question: 'Are Vedas Ananda products 100% natural, FSSAI compliant, and free from steroids?',
+    question: 'Are Vedas Ananda formulations certified, pure, and free from synthetic additives?',
     answer:
-      'Yes. Formulations like Ojes Supreme, Aanand Ved Shakti Oil, and V-Detox Agni are crafted in GMP and FSSAI-compliant facilities using authenticated raw herbs—completely free from steroids, heavy metals, parabens, or synthetic fillers.',
+      'Yes. Vedas Ananda (Reg. No. UP-29-0208454) manufactures in partnership with GMP & FSSAI-certified M-Global Nutraceuticals (Mfg. Lic. No. 10019051002901). All capsules, powders, oils, and leps are 100% plant-based and free from steroids or harsh synthetic additives.',
   },
   {
     id: 'faq-2',
-    question: 'How should I use Ojes Supreme and Aanand Ved Shakti Oil together?',
+    question: 'What is the difference between Ojas Supreme Capsules and Ojas Supreme Powder?',
     answer:
-      'Ojes Supreme capsules work internally to support stamina, healthy weight gain, and muscle strength (1–2 capsules twice daily after meals), while Aanand Ved Shakti Oil is a pure herbal external-use tonic applied gently once or twice daily. Both complement each other safely.',
+      'Both carry the same classical 10-herb Rasayana blend (Ashwagandha, Vidarikand, Kaunch Beej, Safed Musli, Shilajit, Dalchini, Gudmar, Amla, Brahmi, and Gokshura). Choose 30 or 60 Capsules for travel convenience, or the 240 g Powder if you prefer mixing with warm milk.',
   },
   {
     id: 'faq-3',
-    question: 'How long does it take to notice results with V-Detox Agni and other remedies?',
+    question: 'How long does it take to see benefits from Sug Kawach, Ova Care, or Thyrox Powder?',
     answer:
-      'Digestive and detox blends like V-Detox Agni typically provide lighter digestion and reduced bloating within a few days. Vitality, stamina, skin, and hair formulations work progressively over 3 to 6 weeks of consistent daily routine.',
+      'While V-Detox Agni often brings lighter digestion within days, metabolic, diabetic, thyroid, and PCOD formulations like Sug Kawach, Thyrox Powder, and Ova Care work progressively at the root level over 4 to 8 weeks of consistent daily use.',
   },
   {
     id: 'faq-4',
-    question: 'Do you offer Ayurvedic guidance before I choose a product?',
+    question: 'Can I consult your team before ordering a formulation?',
     answer:
-      'Absolutely! Call us directly at +91 9540042665, tap the WhatsApp button, or submit the enquiry form below. Our wellness team will guide you on the right product and dosage for your health goals.',
+      'Yes! Call Customer Care at +91 9540042665, tap the WhatsApp button, or submit the enquiry form below. Our wellness team will help match the right division—Diabetic Care, Gut Detox, Men’s Vitality, Women’s Hormonal Care, Skin, or Thyroid—to your needs.',
   },
   {
     id: 'faq-5',
-    question: 'How can I place an order and how fast is pan-India delivery?',
+    question: 'Where are orders dispatched from and how long does pan-India delivery take?',
     answer:
-      'Click "WhatsApp" on any product card or submit an enquiry form. Orders are dispatched from our Gwalior wellness center within 24–48 hours and delivered across India in 3–6 business days.',
+      'Orders are managed from our corporate office in Vijay Nagar Sector-11, Ghaziabad, Uttar Pradesh (201009), dispatched within 24–48 hours, and typically delivered in 3–6 business days across India.',
   },
 ];

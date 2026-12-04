@@ -1,9 +1,15 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { X, CheckCircle2, MessageCircle, Leaf, Sparkles, Clock } from 'lucide-react';
 import { getWhatsAppUrl } from '../data/brand';
 import ImageWithFallback from './ImageWithFallback';
 
 export default function ProductModal({ product, onClose, onEnquireProduct }) {
+  const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
+
+  useEffect(() => {
+    setSelectedVariantIdx(0);
+  }, [product]);
+
   useEffect(() => {
     if (!product) return;
     const handleKeyDown = (e) => {
@@ -19,8 +25,13 @@ export default function ProductModal({ product, onClose, onEnquireProduct }) {
 
   if (!product) return null;
 
+  const variants = product.variants?.length
+    ? product.variants
+    : [{ label: product.packSize, price: product.price }];
+  const activeVariant = variants[selectedVariantIdx] || variants[0];
+
   const whatsappLink = getWhatsAppUrl(
-    `Hello Vedas Ananda, I would like to enquire about ${product.name} (${product.packSize} - ₹${product.price}).`
+    `Hello Vedas Ananda, I would like to enquire about ${product.name} (${activeVariant.label} - MRP ₹${activeVariant.price}).`
   );
 
   return (
@@ -65,7 +76,7 @@ export default function ProductModal({ product, onClose, onEnquireProduct }) {
           <div className="md:col-span-7 p-6 sm:p-8 space-y-5">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-turmeric-dark">
-                {product.category}
+                {product.division || product.category}
               </span>
               <h3
                 id="modal-product-title"
@@ -76,14 +87,38 @@ export default function ProductModal({ product, onClose, onEnquireProduct }) {
               <p className="text-sm text-charcoal-muted mt-1">{product.subtitle}</p>
             </div>
 
+            {/* Pack Variant Selector */}
+            {variants.length > 1 && (
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-charcoal-muted mb-2">
+                  Select Pack Variant
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {variants.map((variant, idx) => (
+                    <button
+                      key={variant.label}
+                      type="button"
+                      onClick={() => setSelectedVariantIdx(idx)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                        idx === selectedVariantIdx
+                          ? 'bg-forest text-sandalwood shadow-sm'
+                          : 'bg-white text-forest border border-turmeric/40 hover:border-forest'
+                      }`}
+                    >
+                      {variant.label} &bull; ₹{variant.price.toLocaleString('en-IN')}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Price & Pack Size */}
             <div className="flex flex-wrap items-baseline gap-3 pb-4 border-b border-turmeric/25">
-              <span className="text-2xl font-bold text-forest">₹{product.price}</span>
-              {product.mrp && (
-                <span className="text-sm text-charcoal-muted line-through">₹{product.mrp}</span>
-              )}
+              <span className="text-2xl font-bold text-forest">
+                MRP ₹{activeVariant.price.toLocaleString('en-IN')}
+              </span>
               <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-turmeric/20 text-forest">
-                {product.packSize}
+                {activeVariant.label}
               </span>
             </div>
 
@@ -109,7 +144,7 @@ export default function ProductModal({ product, onClose, onEnquireProduct }) {
             <div className="rounded-xl bg-white/80 border border-turmeric/25 p-4">
               <h4 className="font-serif text-sm font-bold text-forest flex items-center gap-2 mb-1.5">
                 <Leaf className="w-4 h-4 text-forest" />
-                Authentic Ingredients
+                Authentic Ingredients &amp; Composition
               </h4>
               <p className="text-xs text-charcoal-muted leading-relaxed">
                 {product.ingredientsDetail}
@@ -140,7 +175,7 @@ export default function ProductModal({ product, onClose, onEnquireProduct }) {
                 type="button"
                 onClick={() => {
                   onClose();
-                  onEnquireProduct(product.name);
+                  onEnquireProduct(`${product.name} (${activeVariant.label})`);
                 }}
                 className="flex-1 inline-flex items-center justify-center px-5 py-3 rounded-full border border-forest text-forest text-sm font-semibold hover:bg-forest/5 transition-colors"
               >
