@@ -6,3 +6,19 @@ frontend/dist/
 server/.env
 frontend/.env
 .DS_Store
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build output
+dist/
+frontend/dist/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# System files
+.DS_Store
