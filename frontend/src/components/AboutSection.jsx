@@ -28,7 +28,8 @@ const PILLARS = [
 ];
 
 const CORPORATE_PARTICULARS = [
-  { icon: UserCheck, label: 'Founder & Managing Director', value: BRAND.founder },
+  { icon: UserCheck, label: 'Founder', value: BRAND.founder },
+  { icon: UserCheck, label: 'Director', value: BRAND.director },
   { icon: Calendar, label: 'Established On', value: BRAND.establishedDate },
   { icon: Shield, label: 'Registration Number', value: BRAND.registrationNumber },
   { icon: Building2, label: 'Team & Manufacturing', value: `${BRAND.teamStrength} • ${BRAND.manufacturingPartner}` },
@@ -48,16 +49,27 @@ export default function AboutSection() {
               Ancient Botanical Wisdom, Crafted for Modern Wellness
             </h2>
             <p className="text-charcoal-muted leading-relaxed">
-              Founded on <strong className="text-forest">{BRAND.establishedDate}</strong> under
-              the leadership of Founder &amp; Managing Director{' '}
-              <strong className="text-forest">{BRAND.founder}</strong>,{' '}
-              <strong className="text-forest">{BRAND.name}</strong> is an Ayurvedic and herbal
+              Founded in <strong className="text-forest">{BRAND.establishedDate}</strong> under
+              the leadership of Founder <strong className="text-forest">Mr. Narendra Rana</strong>
+              and Director <strong className="text-forest">Mr. Ankur Chansoliya</strong>,
+              <strong className="text-forest"> {BRAND.name}</strong> is an Ayurvedic and herbal
               healthcare organization dedicated to delivering authentic, plant-based formulations.
             </p>
             <p className="text-charcoal-muted leading-relaxed">
-              Backed by a dedicated team of 10 professionals and headquartered in Ghaziabad,
-              Uttar Pradesh, our formulations address metabolic wellness, gut detoxification,
-              men&apos;s vitality, women&apos;s hormonal balance, thyroid health, and natural skin care.
+              Based in <strong className="text-forest">Lucknow, Uttar Pradesh</strong>, and backed
+              by a dedicated team of 10 professionals, our formulations address metabolic wellness,
+              gut detoxification, men&apos;s vitality, women&apos;s hormonal balance, thyroid health,
+              and natural skin care.
+            </p>
+            <p className="text-charcoal-muted leading-relaxed">
+              At Vedas Ananda, we draw inspiration from India's traditional botanical knowledge
+              while focusing on thoughtful product development, quality-conscious manufacturing
+              partnerships, and transparent product information. Our aim is to make Ayurvedic
+              and herbal wellness formulations accessible to modern lifestyles.
+            </p>
+            <p className="text-charcoal-muted leading-relaxed">
+              We believe wellness begins with informed choices. We encourage customers to review
+              product information and seek qualified professional guidance when needed.
             </p>
 
             {/* Official Particulars Box */}

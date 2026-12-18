@@ -31,7 +31,7 @@ export default function ProductModal({ product, onClose, onEnquireProduct }) {
   const activeVariant = variants[selectedVariantIdx] || variants[0];
 
   const whatsappLink = getWhatsAppUrl(
-    `Hello Vedas Ananda, I would like to enquire about ${product.name} (${activeVariant.label} - MRP ₹${activeVariant.price}).`
+    `Hello Vedas Ananda, I would like to enquire about ${product.name} (${activeVariant.label}${activeVariant.price != null ? ` - MRP ₹${activeVariant.price}` : ''}).`
   );
 
   return (
@@ -105,7 +105,7 @@ export default function ProductModal({ product, onClose, onEnquireProduct }) {
                           : 'bg-white text-forest border border-turmeric/40 hover:border-forest'
                       }`}
                     >
-                      {variant.label} &bull; ₹{variant.price.toLocaleString('en-IN')}
+                      {variant.label} &bull; {variant.price != null ? `₹${variant.price.toLocaleString('en-IN')}` : 'Price on Request'}
                     </button>
                   ))}
                 </div>
@@ -115,7 +115,9 @@ export default function ProductModal({ product, onClose, onEnquireProduct }) {
             {/* Price & Pack Size */}
             <div className="flex flex-wrap items-baseline gap-3 pb-4 border-b border-turmeric/25">
               <span className="text-2xl font-bold text-forest">
-                MRP ₹{activeVariant.price.toLocaleString('en-IN')}
+                {activeVariant.price != null
+                  ? `MRP ₹${activeVariant.price.toLocaleString('en-IN')}`
+                  : 'Price on Request'}
               </span>
               <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-turmeric/20 text-forest">
                 {activeVariant.label}

@@ -1,5 +1,5 @@
-import { useState, useMemo } from 'react';
-import { Eye, MessageCircle, Sparkles } from 'lucide-react';
+import { useState, useMemo, useRef } from 'react';
+import { Eye, MessageCircle, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
 import { getWhatsAppUrl } from '../data/brand';
 import ImageWithFallback from './ImageWithFallback';
@@ -9,6 +9,16 @@ export default function ProductsSection({ onEnquireProduct }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeProduct, setActiveProduct] = useState(null);
   const [selectedVariants, setSelectedVariants] = useState({});
+  const productsSliderRef = useRef(null);
+
+  const slideProducts = (direction) => {
+    if (!productsSliderRef.current) return;
+    const amount = productsSliderRef.current.clientWidth * 0.85;
+    productsSliderRef.current.scrollBy({
+      left: direction * amount,
+      behavior: 'smooth',
+    });
+  };
 
   const filteredProducts = useMemo(() => {
     if (selectedCategory === 'All') return PRODUCTS;
@@ -68,8 +78,31 @@ export default function ProductsSection({ onEnquireProduct }) {
           })}
         </div>
 
-        {/* Product Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Desktop Carousel Controls */}
+        <div className="hidden lg:flex justify-end gap-3 mb-5">
+          <button
+            type="button"
+            onClick={() => slideProducts(-1)}
+            aria-label="Previous products"
+            className="w-11 h-11 rounded-full border border-forest/30 text-forest hover:bg-forest hover:text-white transition-colors flex items-center justify-center"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => slideProducts(1)}
+            aria-label="Next products"
+            className="w-11 h-11 rounded-full border border-forest/30 text-forest hover:bg-forest hover:text-white transition-colors flex items-center justify-center"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Mobile Grid / Desktop Horizontal Carousel */}
+        <div
+          ref={productsSliderRef}
+          className="grid sm:grid-cols-2 lg:flex lg:overflow-x-auto lg:snap-x lg:snap-mandatory lg:scroll-smooth lg:gap-8 lg:pb-5 lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden gap-8"
+        >
           {filteredProducts.map((product) => {
             const variants = product.variants?.length
               ? product.variants
@@ -78,13 +111,13 @@ export default function ProductsSection({ onEnquireProduct }) {
             const activeVariant = getActiveVariant(product);
 
             const whatsappUrl = getWhatsAppUrl(
-              `Hello Vedas Ananda, I would like to order ${product.name} (${activeVariant.label} - MRP ₹${activeVariant.price}).`
+              `Hello Vedas Ananda, I would like to enquire about ${product.name} (${activeVariant.label}${activeVariant.price != null ? ` - MRP ₹${activeVariant.price}` : ''}).`
             );
 
             return (
               <article
                 key={product.id}
-                className="group flex flex-col rounded-3xl bg-white border border-turmeric/25 overflow-hidden shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300"
+                className="group flex flex-col rounded-3xl bg-white border border-turmeric/25 overflow-hidden shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 lg:flex-none lg:w-[calc((100%-4rem)/3)] lg:snap-start"
               >
                 {/* Image Wrapper */}
                 <div className="relative aspect-square overflow-hidden bg-[#F4EFE6]">
@@ -159,10 +192,16 @@ export default function ProductsSection({ onEnquireProduct }) {
                   <div className="mt-auto pt-5">
                     <div className="flex items-baseline justify-between mb-4 pb-3 border-b border-turmeric/20">
                       <div className="flex items-baseline gap-2">
-                        <span className="text-xs font-semibold text-charcoal-muted">MRP</span>
-                        <span className="text-2xl font-bold text-forest">
-                          ₹{activeVariant.price.toLocaleString('en-IN')}
-                        </span>
+                        {activeVariant.price != null ? (
+                          <>
+                            <span className="text-xs font-semibold text-charcoal-muted">MRP</span>
+                            <span className="text-2xl font-bold text-forest">
+                              ₹{activeVariant.price.toLocaleString('en-IN')}
+                            </span>
+                          </>
+                        ) : (
+                          <span className="text-lg font-bold text-forest">Price on Request</span>
+                        )}
                       </div>
                       <button
                         type="button"
