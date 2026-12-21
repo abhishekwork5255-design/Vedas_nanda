@@ -50,8 +50,8 @@ export default function AboutSection() {
             </h2>
             <p className="text-charcoal-muted leading-relaxed">
               Founded in <strong className="text-forest">{BRAND.establishedDate}</strong> under
-              the leadership of Founder <strong className="text-forest">Mr. Narendra Rana</strong>
-              and Director <strong className="text-forest">Mr. Ankur Chansoliya</strong>,
+              the leadership of Founder <strong className="text-forest">Mr. Narendra Rana </strong> 
+              Founder and Director & <strong className="text-forest">Mr. Ankur</strong> Director,
               <strong className="text-forest"> {BRAND.name}</strong> is an Ayurvedic and herbal
               healthcare organization dedicated to delivering authentic, plant-based formulations.
             </p>
