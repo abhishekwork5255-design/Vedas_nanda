@@ -5,14 +5,9 @@ import {
   MapPin,
   Clock,
   MessageCircle,
-  Send,
-  Loader2,
-  CheckCircle2,
 } from 'lucide-react';
 import { BRAND, getWhatsAppUrl } from '../data/brand';
 import { PRODUCTS } from '../data/products';
-
-const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 export default function ContactSection({ selectedProduct, onNotify }) {
   const productOptions = PRODUCTS.flatMap((p) =>
@@ -29,8 +24,6 @@ export default function ContactSection({ selectedProduct, onNotify }) {
     message: '',
   });
   const [errors, setErrors] = useState({});
-  const [submitting, setSubmitting] = useState(false);
-  const [submittedSuccess, setSubmittedSuccess] = useState(false);
 
   // Sync dropdown when user clicks "Enquire" on a specific product card/modal
   useEffect(() => {
@@ -51,7 +44,7 @@ export default function ContactSection({ selectedProduct, onNotify }) {
     if (!/^\+?[0-9]{10,15}$/.test(cleanedPhone)) {
       nextErrors.phone = 'Enter a valid 10-digit mobile or WhatsApp number.';
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+    if (formData.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       nextErrors.email = 'Enter a valid email address.';
     }
     if (!formData.product) {
@@ -72,65 +65,37 @@ export default function ContactSection({ selectedProduct, onNotify }) {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmittedSuccess(false);
 
     if (!validate()) {
       onNotify?.({
         type: 'error',
         title: 'Check Form Details',
-        message: 'Please fix the highlighted fields before submitting.',
+        message: 'Please fix the highlighted fields before continuing.',
       });
       return;
     }
 
-    setSubmitting(true);
-    try {
-      const endpoint = `${API_BASE_URL}/api/enquiry`;
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
+    const whatsappMessage = [
+      'Hello Vedas Ananda! I would like to make an enquiry.',
+      '',
+      `Full Name: ${formData.fullName.trim()}`,
+      `Phone / WhatsApp: ${formData.phone.trim()}`,
+      `Email: ${formData.email.trim() || 'Not provided'}`,
+      `Product Interested In: ${formData.product}`,
+      '',
+      'Message / Wellness Goal:',
+      formData.message.trim(),
+      '',
+      'Please share more details. Thank you!',
+    ].join('\\n');
 
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok || !data.success) {
-        if (data.errors) {
-          setErrors(data.errors);
-        }
-        throw new Error(
-          data.message || 'Unable to submit enquiry right now. Please try WhatsApp or call us.'
-        );
-      }
-
-      setSubmittedSuccess(true);
-      setFormData({
-        fullName: '',
-        phone: '',
-        email: '',
-        product: productOptions[0],
-        message: '',
-      });
-      onNotify?.({
-        type: 'success',
-        title: 'Enquiry Sent Successfully',
-        message:
-          data.message ||
-          'Thank you for contacting Vedas Ananda! Our wellness team will reply shortly.',
-      });
-    } catch (err) {
-      onNotify?.({
-        type: 'error',
-        title: 'Submission Failed',
-        message:
-          err.message ||
-          'Could not reach the server. Please call +91 9540042665 or message us on WhatsApp.',
-      });
-    } finally {
-      setSubmitting(false);
-    }
+    window.open(
+      getWhatsAppUrl(whatsappMessage),
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   return (
@@ -252,31 +217,14 @@ export default function ContactSection({ selectedProduct, onNotify }) {
             >
               <div className="border-b border-turmeric/20 pb-4">
                 <h3 className="font-serif text-2xl font-bold text-forest">
-                  Send an Enquiry
+                  Send an Enquiry on WhatsApp
                 </h3>
                 <p className="text-sm text-charcoal-muted mt-1">
-                  Fill in your details below and our Ayurvedic advisor will get back to you.
+                  Fill in your details and continue directly to our WhatsApp wellness team.
                 </p>
               </div>
 
-              {submittedSuccess && (
-                <div
-                  role="status"
-                  className="flex items-start gap-3 rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-emerald-900"
-                >
-                  <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
-                  <div className="text-sm">
-                    <p className="font-semibold">Thank you for reaching out!</p>
-                    <p className="text-emerald-800 mt-0.5">
-                      Your enquiry has been received. You may also call{' '}
-                      <a href={BRAND.phoneHref} className="underline font-semibold">
-                        {BRAND.phoneDisplay}
-                      </a>{' '}
-                      for immediate assistance.
-                    </p>
-                  </div>
-                </div>
-              )}
+
 
               <div className="grid sm:grid-cols-2 gap-5">
                 {/* Full Name */}
@@ -341,13 +289,12 @@ export default function ContactSection({ selectedProduct, onNotify }) {
                     htmlFor="email"
                     className="block text-sm font-semibold text-forest mb-1.5"
                   >
-                    Email Address <span className="text-red-600">*</span>
+                    Email Address (Optional)
                   </label>
                   <input
                     id="email"
                     name="email"
                     type="email"
-                    required
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
@@ -427,26 +374,15 @@ export default function ContactSection({ selectedProduct, onNotify }) {
               {/* Submit Button */}
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <p className="text-xs text-charcoal-muted">
-                  Direct dispatch to{' '}
-                  <span className="font-medium text-forest">{BRAND.emails[0]}</span>
+                  Your enquiry will open directly in WhatsApp.
                 </p>
 
                 <button
                   type="submit"
-                  disabled={submitting}
                   className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-forest text-sandalwood font-semibold text-sm sm:text-base hover:bg-forest-light disabled:opacity-70 disabled:cursor-not-allowed shadow-soft transition-all"
                 >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin text-turmeric" />
-                      <span>Sending Enquiry...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4 text-turmeric" />
-                      <span>Submit Enquiry</span>
-                    </>
-                  )}
+                  <MessageCircle className="w-5 h-5 text-turmeric" />
+                  <span>Submit Enquiry on WhatsApp</span>
                 </button>
               </div>
             </form>
